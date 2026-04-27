@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hair by Greta — Castlefield, Manchester</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --cream:   #F5EFE4;
+  --cream2:  #EDE6D6;
+  --charcoal:#2C2C2A;
+  --gold:    #C9A96E;
+  --gold-lt: #DFC08A;
+  --black:   #1a1a18;
+  --muted:   #7a7568;
+  --border:  rgba(44,44,42,.1);
+}
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3rem;
+  background: rgba(245,239,228,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: padding .3s;
+}
+nav.compact { padding: .9rem 3rem; }
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 600; letter-spacing: .5px;
+  color: var(--black); text-decoration: none;
+}
+.nav-logo em { font-style: italic; color: var(--gold); }
+.nav-links {
+  display: flex; gap: 2.4rem; list-style: none;
+}
+.nav-links a {
+  font-size: .72rem; font-weight: 400; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--black);
+  text-decoration: none; opacity: .6;
+  transition: opacity .2s, color .2s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+.nav-contact {
+  border: 1px solid var(--black); padding: .45rem 1.2rem;
+  font-size: .72rem; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--black);
+  text-decoration: none; background: transparent;
+  transition: background .2s, color .2s;
+}
+.nav-contact:hover { background: var(--black); color: var(--cream); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 22px; height: 1.5px; background: var(--black); transition: .3s; }
+.mobile-menu {
+  display: none; flex-direction: column;
+  position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+  background: var(--cream); border-bottom: 1px solid var(--border);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: .9rem 2rem; font-size: .78rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--black); text-decoration: none;
+  border-bottom: 1px solid var(--border); opacity: .75;
+}
+.mobile-menu a:last-child { opacity: 1; color: var(--gold); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* Big overlapping headline */
+.hero-type {
+  position: relative;
+  padding: 3rem 3rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 0;
+  z-index: 3;
+}
+.hero-word-left {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 10vw, 10.5rem);
+  font-weight: 900;
+  line-height: .85;
+  letter-spacing: -2px;
+  color: var(--black);
+  align-self: end;
+  padding-bottom: .05em;
+}
+.hero-word-right {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4.5rem, 9.5vw, 10rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: .85;
+  letter-spacing: -1px;
+  color: var(--black);
+  align-self: end;
+  text-align: right;
+  padding-bottom: .05em;
+}
+
+/* Portrait + gold circle */
+.hero-portrait-wrap {
+  position: relative;
+  display: flex; justify-content: center; align-items: flex-end;
+  z-index: 2;
+}
+.gold-circle {
+  position: absolute;
+  width: clamp(220px, 30vw, 380px);
+  height: clamp(220px, 30vw, 380px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--gold-lt), var(--gold));
+  top: 50%; left: 50%;
+  transform: translate(-50%, -38%);
+  z-index: 0;
+  opacity: .88;
+}
+.hero-portrait {
+  position: relative; z-index: 1;
+  width: clamp(200px, 26vw, 360px);
+  height: clamp(280px, 38vw, 520px);
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  /* mask so portrait blends at bottom */
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* Floating braid thumbnail */
+.hero-braid {
+  position: absolute;
+  right: 5%;
+  top: 30%;
+  width: clamp(70px, 8vw, 110px);
+  height: clamp(70px, 8vw, 110px);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cream);
+  z-index: 4;
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+/* Left side text block */
+.hero-desc-block {
+  position: absolute;
+  left: 3rem; bottom: 42%;
+  max-width: 220px; z-index: 4;
+}
+.hero-desc-block p {
+  font-size: .82rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.4rem;
+}
+.btn-appt {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--charcoal); color: var(--cream);
+  padding: .8rem 1.5rem;
+  font-size: .72rem; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-appt:hover { background: var(--black); transform: translateY(-2px); color: var(--cream); }
+.btn-appt svg { flex-shrink: 0; }
+
+/* ── BENTO BOTTOM ── */
+.bento-strip {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 0;
+  min-height: 220px;
+  position: relative; z-index: 5;
+}
+.bento-card {
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 2rem 2rem 1.8rem;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.bento-card + .bento-card { border-left: 1px solid rgba(255,255,255,.06); }
+.bento-card-label {
+  font-size: .58rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .8rem; font-weight: 500;
+}
+.bento-card-year {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 900; line-height: 1;
+  color: var(--cream); margin-bottom: .4rem;
+}
+.bento-card-sub { font-size: .72rem; color: rgba(245,239,228,.5); letter-spacing: .5px; line-height: 1.4; }
+.bento-card-quote { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; line-height: 1.5; color: var(--cream); margin-bottom: .8rem; }
+.bento-card-reviewer { display: flex; align-items: center; gap: .7rem; }
+.bento-card-reviewer img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.2); }
+.bento-card-reviewer span { font-size: .7rem; color: rgba(245,239,228,.55); letter-spacing: .5px; }
+.bento-card-about { font-size: .85rem; line-height: 1.7; color: rgba(245,239,228,.72); margin-bottom: 1rem; }
+.bento-arrow {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.5); font-size: .8rem; text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.bento-arrow:hover { border-color: var(--gold); color: var(--gold); }
+.bento-img-thumb {
+  position: absolute; right: 1.5rem; bottom: 1.5rem;
+  width: 80px; height: 80px; border-radius: 8px;
+  object-fit: cover; opacity: .7;
+}
+
+/* ── SERVICES ── */
+#services { padding: 7rem 3rem; background: var(--cream); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+.s-label { font-size: .65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+.s-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem,4vw,4rem); font-weight: 700; line-height: 1.05; }
+.s-title em { font-style: italic; }
+.services-header p { max-width: 280px; font-size: .82rem; line-height: 1.7; color: var(--muted); text-align: right; }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); }
+.svc-card {
+  background: var(--cream); padding: 2rem 1.8rem;
+  display: flex; flex-direction: column; gap: .6rem;
+  position: relative; overflow: hidden;
+  transition: background .25s;
+}
+.svc-card::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  height: 2px; width: 0; background: var(--gold);
+  transition: width .4s ease;
+}
+.svc-card:hover { background: rgba(201,169,110,.06); }
+.svc-card:hover::after { width: 100%; }
+.svc-num { font-size: .58rem; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 500; }
+.svc-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--black); }
+.svc-price { font-size: .8rem; color: var(--muted); }
+.svc-book {
+  display: inline-block; margin-top: .8rem; font-size: .68rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold); text-decoration: none;
+  opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s;
+}
+.svc-card:hover .svc-book { opacity: 1; transform: translateY(0); }
+
+/* ── ABOUT / GALLERY ── */
+#about { padding: 6rem 3rem; background: var(--cream2); }
+.about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-gallery { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 260px 180px; gap: 8px; }
+.about-gallery img { width: 100%; height: 100%; object-fit: cover; }
+.about-gallery img:first-child { grid-row: span 2; }
+.about-gallery img:last-child { grid-column: span 2; }
+.about-text .s-label { margin-bottom: .6rem; }
+.about-text .s-title { margin-bottom: 1.5rem; }
+.about-text p { font-size: .88rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.2rem; }
+.about-detail { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 2rem; }
+.about-detail-row { display: flex; align-items: center; gap: .8rem; font-size: .82rem; color: var(--black); }
+.about-detail-row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.btn-book-about {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--charcoal); color: var(--cream);
+  padding: .85rem 1.8rem; font-size: .72rem; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.btn-book-about:hover { background: var(--black); transform: translateY(-2px); color: var(--cream); }
+
+/* ── GALLERY FULL ── */
+#gallery { padding: 6rem 3rem; background: var(--cream); }
+.gallery-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: 260px 200px; gap: 8px; }
+.g-item { overflow: hidden; position: relative; }
+.g-item:first-child { grid-column: span 2; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: filter .5s, transform .5s; }
+.g-item:hover img { filter: saturate(1); transform: scale(1.05); }
+.g-overlay { position: absolute; inset: 0; background: linear-gradient(to top,rgba(44,44,42,.6),transparent 55%); opacity: 0; transition: opacity .4s; display: flex; align-items: flex-end; padding: 1rem 1.2rem; }
+.g-item:hover .g-overlay { opacity: 1; }
+.g-overlay span { font-size: .62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+
+/* ── BOOKING CTA ── */
+#booking { padding: 7rem 3rem; background: var(--charcoal); }
+.booking-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.booking-text .s-label { color: var(--gold); margin-bottom: .6rem; }
+.booking-text .s-title { color: var(--cream); margin-bottom: 1.2rem; }
+.booking-text p { font-size: .88rem; line-height: 1.8; color: rgba(245,239,228,.6); margin-bottom: 2rem; }
+.booking-actions { display: flex; flex-direction: column; gap: .9rem; }
+.btn-treatwell {
+  display: inline-flex; align-items: center; gap: .7rem;
+  background: var(--gold); color: var(--black);
+  padding: 1rem 2rem; font-size: .78rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  transition: background .2s, transform .2s; justify-content: center;
+}
+.btn-treatwell:hover { background: var(--gold-lt); transform: translateY(-2px); color: var(--black); }
+.btn-ig {
+  display: inline-flex; align-items: center; gap: .7rem;
+  border: 1px solid rgba(245,239,228,.25); color: var(--cream);
+  padding: 1rem 2rem; font-size: .78rem; font-weight: 400;
+  letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+  transition: border-color .2s, color .2s; justify-content: center;
+}
+.btn-ig:hover { border-color: var(--gold); color: var(--gold); }
+.booking-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.booking-info-card {
+  border: 1px solid rgba(245,239,228,.1); padding: 1.5rem 1.8rem;
+}
+.bic-label { font-size: .58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+.bic-val { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--cream); line-height: 1.5; }
+.bic-val em { font-style: italic; color: var(--gold-lt); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--black); padding: 2rem 3rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--cream); }
+.footer-logo em { font-style: italic; color: var(--gold); }
+.footer-copy { font-size: .7rem; color: rgba(245,239,228,.35); letter-spacing: 1px; }
+.footer-ig { font-size: .7rem; color: var(--gold); letter-spacing: 2px; text-decoration: none; text-transform: uppercase; }
+.footer-ig:hover { color: var(--gold-lt); }
+
+/* ── FADE IN ── */
+.fade { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.fade.in { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-type { padding: 2.5rem 2rem 0; }
+  .hero-desc-block { left: 2rem; }
+  nav { padding: 1.2rem 2rem; }
+  nav.compact { padding: .8rem 2rem; }
+  #services, #about, #gallery, #booking { padding: 5rem 2rem; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-contact { display: none; }
+  .hamburger { display: flex; }
+  nav { padding: 1rem 1.5rem; }
+
+  .hero-type {
+    grid-template-columns: 1fr;
+    padding: 1.8rem 1.5rem 0;
+    gap: 0;
+  }
+  .hero-word-left { font-size: clamp(3.5rem,15vw,6rem); }
+  .hero-word-right { font-size: clamp(3rem,13vw,5.5rem); text-align: left; }
+  .hero-portrait-wrap { margin-top: -1rem; }
+  .gold-circle { width: 180px; height: 180px; }
+  .hero-portrait { width: 200px; height: 290px; }
+  .hero-braid { display: none; }
+  .hero-desc-block { position: static; max-width: 100%; padding: 1.5rem; }
+
+  .bento-strip { grid-template-columns: 1fr; }
+  .bento-card + .bento-card { border-left: none; border-top: 1px solid rgba(255,255,255,.06); }
+
+  .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .services-header p { text-align: left; max-width: 100%; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .about-gallery { grid-template-rows: 200px 150px; }
+
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px 180px; }
+  .g-item:first-child { grid-column: span 1; }
+
+  .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+  footer { flex-direction: column; text-align: center; gap: .6rem; }
+}
+@media (max-width: 480px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .about-gallery { grid-template-columns: 1fr; grid-template-rows: repeat(3,150px); }
+  .about-gallery img:first-child { grid-row: span 1; }
+  .about-gallery img:last-child { grid-column: span 1; }
+  .gallery-grid { grid-template-columns: 1fr; grid-template-rows: repeat(6,160px); }
+  .g-item:first-child { grid-column: span 1; }
+  #services, #about, #gallery, #booking { padding: 4rem 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Hair <em>by Greta</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="#booking" class="nav-contact">Book Now</a>
+  <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mob">
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#booking" onclick="closeMob()">Book Now →</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <!-- overlapping type -->
+  <div class="hero-type">
+    <div class="hero-word-left">Colour.</div>
+    <div class="hero-portrait-wrap">
+      <div class="gold-circle"></div>
+      <img class="hero-portrait"
+           src="https://images.unsplash.com/photo-1634080770448-3df524986a2f?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           alt="Hair by Greta portrait"/>
+    </div>
+    <div class="hero-word-right"><em>Craft.</em></div>
+  </div>
+
+  <!-- floating braid -->
+  <img class="hero-braid"
+       src="https://picsum.photos/seed/hairbraid/200/200"
+       alt="braid detail"/>
+
+  <!-- left description -->
+  <div class="hero-desc-block">
+    <p>A boutique 1-to-1 colour studio in the heart of Castlefield. Bespoke balayage, highlights &amp; colour — organic &amp; cruelty-free.</p>
+    <a href="#booking" class="btn-appt">
+      Book Appointment
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- bento bottom cards -->
+  <div class="bento-strip">
+    <!-- card 1: year/award -->
+    <div class="bento-card">
+      <div>
+        <div class="bento-card-label">Est. Castlefield</div>
+        <div class="bento-card-year">2025</div>
+        <div class="bento-card-sub">Colour. Craft.<br/>Confidence.</div>
+      </div>
+      <div style="font-size:.65rem;color:rgba(245,239,228,.3);letter-spacing:2px;text-transform:uppercase;margin-top:1.5rem;">Rusholme's Finest</div>
+    </div>
+    <!-- card 2: about -->
+    <div class="bento-card" style="position:relative;">
+      <a class="bento-arrow" href="#about">↗</a>
+      <div class="bento-card-label">About</div>
+      <p class="bento-card-about">Our studio offers a range of <em style="font-family:'Playfair Display',serif;font-style:italic;">specialist</em> colour services — tailored to every hair type.</p>
+      <img class="bento-img-thumb"
+           src="https://picsum.photos/seed/hairtool/160/160"
+           alt="tools"/>
+    </div>
+    <!-- card 3: review -->
+    <div class="bento-card">
+      <div>
+        <div class="bento-card-label">Client Review</div>
+        <p class="bento-card-quote">"Loved my colour. Best experience in years."</p>
+      </div>
+      <div class="bento-card-reviewer">
+        <img src="https://picsum.photos/seed/client-face/80/80" alt="client"/>
+        <span>★★★★★ — Sarah M.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="services-header fade">
+    <div>
+      <p class="s-label">What We Offer</p>
+      <h2 class="s-title">Our <em>Services</em></h2>
+    </div>
+    <p>All treatments use organic, natural and cruelty-free products. Prices from.</p>
+  </div>
+  <div class="services-grid fade">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <div class="svc-name">Balayage</div>
+      <div class="svc-price">from £95</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <div class="svc-name">Full Colour</div>
+      <div class="svc-price">from £65</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <div class="svc-name">Highlights</div>
+      <div class="svc-price">from £70</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">04</div>
+      <div class="svc-name">Toner &amp; Gloss</div>
+      <div class="svc-price">from £45</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">05</div>
+      <div class="svc-name">Haircut &amp; Finish</div>
+      <div class="svc-price">from £50</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">06</div>
+      <div class="svc-name">Blow Dry</div>
+      <div class="svc-price">from £35</div>
+      <a class="svc-book" href="#booking">Book →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-gallery fade">
+      <img src="https://images.unsplash.com/photo-1556740758-90de374c12ad?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHdvbWVuJTIwaW4lMjBzYWxvbiUyMGxhdWdoaW5nfGVufDB8fDB8fHww" alt="salon"/>
+      <img src="https://images.unsplash.com/photo-1712481846921-d5df6dc4abfd?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="colour"/>
+      <img src="https://images.unsplash.com/photo-1634449571017-5fecfd26ad76?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="balayage"/>
+    </div>
+    <div class="about-text fade">
+      <p class="s-label">Our Story</p>
+      <h2 class="s-title">Bespoke <em>Colour</em><br/>Studio</h2>
+      <p>H&amp;D Hair Salon has been serving the Rusholme community with expert hair care. From precision cuts to balayage and braiding — all hair types welcome, 7 days a week.</p>
+      <p>Greta specialises in balayage, highlights and bespoke colour — using only organic, natural and cruelty-free products.</p>
+      <div class="about-detail">
+        <div class="about-detail-row"><span class="dot"></span>Inside Tanlines MCR, Castlefield, Manchester</div>
+        <div class="about-detail-row"><span class="dot"></span>Organic &amp; cruelty-free products only</div>
+        <div class="about-detail-row"><span class="dot"></span>1-to-1 bespoke consultations</div>
+        <div class="about-detail-row"><span class="dot"></span>All hair types welcome</div>
+      </div>
+      <a href="#booking" class="btn-book-about">Book a Consultation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <div class="gallery-header fade">
+    <div>
+      <p class="s-label">Portfolio</p>
+      <h2 class="s-title">Our <em>Work</em></h2>
+    </div>
+    <a href="https://instagram.com/hairbygreta" target="_blank" style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);text-decoration:none;">@hairbygreta ↗</a>
+  </div>
+  <div class="gallery-grid fade">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1581674210501-c760093514e8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aGFpciUyMHN0eWxlfGVufDB8fDB8fHww" alt="balayage"/>
+      <div class="g-overlay"><span>Balayage</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1672788709547-6d7f239972c3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGhhaXIlMjBzdHlsZXxlbnwwfHwwfHx8MA%3D%3D" alt="highlights"/>
+      <div class="g-overlay"><span>Highlights</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="colour"/>
+      <div class="g-overlay"><span>Full Colour</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://plus.unsplash.com/premium_photo-1742275418633-929025be974a?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="blow dry"/>
+      <div class="g-overlay"><span>Blow Dry</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://plus.unsplash.com/premium_photo-1669675936132-cd68d8a1ac5f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGhhaXIlMjBzdHlsZXxlbnwwfHwwfHx8MA%3D%3D" alt="toner"/>
+      <div class="g-overlay"><span>Toner &amp; Gloss</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BOOKING ══════════ -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-text fade">
+      <p class="s-label">Ready?</p>
+      <h2 class="s-title" style="color:var(--cream);">Book Your<br/><em>Appointment</em></h2>
+      <p>Book instantly on Treatwell or slide into our DMs on Instagram. Greta responds same day.</p>
+      <div class="booking-actions">
+        <a href="https://www.treatwell.co.uk" target="_blank" class="btn-treatwell">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Book on Treatwell
+        </a>
+        <a href="https://instagram.com/hairbygreta" target="_blank" class="btn-ig">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          DM on Instagram
+        </a>
+      </div>
+    </div>
+    <div class="booking-info fade">
+      <div class="booking-info-card">
+        <div class="bic-label">Location</div>
+        <div class="bic-val">Inside <em>Tanlines MCR</em><br/>Castlefield, Manchester</div>
+      </div>
+      <div class="booking-info-card">
+        <div class="bic-label">Instagram</div>
+        <div class="bic-val"><em>@hairbygreta</em></div>
+      </div>
+      <div class="booking-info-card">
+        <div class="bic-label">Products</div>
+        <div class="bic-val">Organic · Natural<br/>Cruelty-free only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Hair <em>by Greta</em></div>
+  <div class="footer-copy">© 2025 Hair by Greta · Castlefield, Manchester</div>
+  <a href="https://instagram.com/hairbygreta" target="_blank" class="footer-ig">@hairbygreta</a>
+</footer>
+
+<script>
+  // Compact nav on scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('compact', scrollY > 50));
+
+  // Hamburger
+  const ham = document.getElementById('ham'), mob = document.getElementById('mob');
+  ham.addEventListener('click', () => mob.classList.toggle('open'));
+  function closeMob() { mob.classList.remove('open'); }
+
+  // Fade-in on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
